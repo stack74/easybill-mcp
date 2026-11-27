@@ -18,6 +18,7 @@ import { registerFinanceTools } from "./tools/finance.js";
 import { registerIncomingDocumentTools } from "./tools/incoming.js";
 import { registerMetaTools } from "./tools/meta.js";
 import { type ServerContext, setServerContext } from "./tools/registry.js";
+import { registerReportTools } from "./tools/reports.js";
 import { registerSearchTools } from "./tools/search.js";
 import { registerWorkTools } from "./tools/work.js";
 
@@ -63,6 +64,7 @@ export function createEasybillServer(
   registerDocumentTools(server, client);
   registerCatalogTools(server, client);
   registerFinanceTools(server, client);
+  registerReportTools(server, client);
   registerWorkTools(server, client);
   registerFileTools(server, client);
   registerIncomingDocumentTools(server, client);

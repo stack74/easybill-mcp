@@ -8,7 +8,7 @@ projects and tracked time.
 Built on the official [`@modelcontextprotocol/sdk`](https://github.com/modelcontextprotocol/typescript-sdk)
 (TypeScript), talking stdio.
 
-- **64 tools** across 13 easybill resources (65 in hosted mode)
+- **65 tools** across 13 easybill resources (66 in hosted mode)
 - **Read-only by default** — create/update/delete tools stay unregistered unless you opt in
 - **Workflow-aware** — ships server instructions so the agent resolves the customer before
   writing a document, instead of guessing where to start
@@ -468,6 +468,14 @@ exact filters plus a local scan of the customer list.
 `easybill_list_document_payments`, `easybill_get_document_payment`,
 `easybill_create_document_payment`, `easybill_delete_document_payment`
 
+### Reports
+
+`easybill_revenue_by_customer`: net and gross revenue per customer for a period, computed on the
+server. Completed invoices minus cancellations and credit notes, each in the period of its own
+document date. Optional `min_amount` (cents) and a filter on the customers' current data:
+customer group (main or additional) or the free-text fields `info_1` / `info_2`, e.g. for the
+responsible sales person. Reads up to 30 pages of 1,000 documents per call.
+
 ### Projects and time tracking
 
 `easybill_list_projects`, `easybill_get_project`, `easybill_create_project`,
@@ -577,7 +585,7 @@ a word or a topic use the full-text tools (API 1.102+): `easybill_find_customer`
 | Question | Call |
 |---|---|
 | Which invoices are unpaid? | `easybill_list_documents` `type='INVOICE'`, `paid_at='null'` |
-| Revenue in 2025? | `easybill_list_documents` `type='INVOICE'`, `document_date='2025-01-01,2025-12-31'` |
+| Revenue in 2025, per customer? | `easybill_revenue_by_customer` `document_date='2025-01-01,2025-12-31'` (optional `min_amount` in cents, customer group or `info_1`/`info_2`) |
 | One customer's history | `easybill_list_documents` `customer_id=<id>` |
 | Only real, non-cancelled invoices | add `is_draft='0'`, `cancel_id='null'` |
 | Unbilled tracked time | `easybill_list_time_trackings`, then filter `cleared_at = null` |

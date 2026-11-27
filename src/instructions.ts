@@ -54,8 +54,10 @@ ask the user what to charge.
 Pick the one filtered call that answers it:
 
 - Unpaid invoices -> \`easybill_list_documents\` with \`type='INVOICE'\`, \`paid_at='null'\`
-- Revenue in a period -> \`easybill_list_documents\` with \`type='INVOICE'\`,
-  \`document_date='2026-01-01,2026-12-31'\`
+- Revenue in a period, per customer, top customers, "who ordered more than X" ->
+  \`easybill_revenue_by_customer\` with \`document_date='2026-01-01,2026-12-31'\` (and \`min_amount\`
+  in cents). It sums on the server, nets out cancellations and credit notes, and costs a few
+  requests instead of paging every invoice into the conversation. Never add up invoices yourself.
 - One customer's history -> \`easybill_list_documents\` with \`customer_id=<id>\`
   (resolve the id via \`easybill_find_customer\` first)
 - Real invoices only -> add \`is_draft='0'\` and \`cancel_id='null'\` to exclude drafts and
